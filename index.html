@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ëtalik — Proposition Commerciale & Technique Offshore</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#00D2C4', // Turquoise/Teal d'Etalik
+                            dark: '#051026',    // Bleu nuit profond d'Etalik
+                            light: '#F4F7F6',   // Blanc glacé
+                            accent: '#0B2545',   // Bleu Bento secondaire
+                            alert: '#EF4444'     // Rouge signalétique d'urgence
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #051026;
+        }
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0, 210, 196, 0.15);
+        }
+        .active-dot {
+            background-color: #00D2C4 !important;
+            width: 24px !important;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-full { width: 100% !important; height: auto !important; position: static !important; }
+            body { background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <header class="no-print w-full px-6 py-4 flex justify-between items-center bg-brand-dark/80 backdrop-blur-md border-b border-white/10 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center font-extrabold text-white text-lg tracking-wider">
+                Ë
+            </div>
+            <div>
+                <span class="font-extrabold text-white text-xl tracking-wide">ëtalik</span>
+                <span class="hidden md:inline text-xs text-brand-primary ml-2 font-medium">Digital Sourcing Partner</span>
+            </div>
+        </div>
+        
+        <div class="flex items-center space-x-2 bg-brand-accent/50 px-4 py-2 rounded-full border border-white/10">
+            <span class="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Offre Offshore Unique : 150 € / Jour</span>
+        </div>
+    </header>
+
+    <!-- MAIN SLIDES CONTAINER -->
+    <main class="flex-grow flex items-center justify-center px-4 py-8 md:px-12">
+        
+        <div id="slide-0" class="slide-content w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-6">
+                <span class="px-4 py-1.5 rounded-full bg-brand-primary/10 text-brand-primary font-semibold text-xs uppercase tracking-widest border border-brand-primary/20">
+                    Offre Forfaitaire Clé en Main v1.0
+                </span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight">
+                    Écosystème CRM Métallurgie & Intervention Déchets
+                </h1>
+                <p class="text-lg text-slate-300 font-light max-w-xl">
+                    Digitalisation de la production industrielle en atelier et suivi opérationnel cartographié en temps réel pour techniciens et collectivités locales.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <div class="flex items-center space-x-3 bg-white/5 px-4 py-2.5 rounded-xl border border-white/5">
+                        <i data-lucide="building-2" class="text-brand-primary w-5 h-5"></i>
+                        <span class="text-xs text-slate-300">Secteurs : <strong class="text-white">Industrie & Collectivités</strong></span>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-white/5 px-4 py-2.5 rounded-xl border border-white/5">
+                        <i data-lucide="calendar" class="text-brand-primary w-5 h-5"></i>
+                        <span class="text-xs text-slate-300">Date d'édition : <strong class="text-white">15 Juillet 2026</strong></span>
+                    </div>
+                </div>
+            </div>
+            <div class="md:col-span-5 flex justify-center">
+                <div class="relative w-72 h-72 bg-gradient-to-tr from-brand-accent to-brand-primary/30 rounded-full flex items-center justify-center animate-pulse duration-[3000ms] shadow-2xl shadow-brand-primary/10">
+                    <div class="w-64 h-64 bg-brand-dark rounded-full flex flex-col items-center justify-center border border-white/10 p-6 text-center">
+                        <i data-lucide="anvil" class="text-brand-primary w-14 h-14 mb-4 animate-bounce"></i>
+                        <span class="text-xs text-slate-400 uppercase tracking-widest">BUDGET UNIQUE OFFSHORE</span>
+                        <span class="text-3xl font-black text-white mt-1">18 000 € HT</span>
+                        <span class="text-xs text-brand-primary mt-1 font-semibold">Forfait Garanti (120 j)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-1" class="slide-content w-full max-w-6xl mx-auto space-y-6 hidden">
+            <div class="text-center md:text-left space-y-2">
+                <h2 class="text-xs font-bold text-brand-primary uppercase tracking-widest">Qui Sommes-Nous ?</h2>
+                <h3 class="text-3xl font-extrabold text-white">ëtalik — Votre Partenaire de Services du Numérique</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+                <!-- Text blocks -->
+                <div class="md:col-span-7 space-y-6 flex flex-col justify-between">
+                    <div class="bg-brand-accent/30 border border-white/10 rounded-2xl p-6 md:p-8 space-y-4">
+                        <p class="text-base text-slate-200 font-light leading-relaxed">
+                            ëtalik est une ESN (Entreprise de Services du Numérique) spécialisée dans l’accompagnement des entreprises dans leur transformation digitale et le développement de solutions technologiques sur mesure.
+                        </p>
+                        <p class="text-sm text-slate-300 font-light leading-relaxed">
+                            Nous concevons et développons des applications web et des sites internet, du projet simple au plus complexe, en mode forfait. Chaque solution peut intégrer des modules spécifiques développés sur mesure afin de répondre précisément aux besoins métier.
+                        </p>
+                    </div>
+                    <div class="bg-brand-primary/5 border border-brand-primary/20 rounded-2xl p-6 flex items-start space-x-4">
+                        <div class="bg-brand-primary/10 p-2.5 rounded-xl">
+                            <i data-lucide="shield-check" class="text-brand-primary w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm mb-1">Qualité, Pérennité & Performance</h4>
+                            <p class="text-xs text-slate-300 font-light">Une attention particulière est portée à la performance, à la sécurité et à l’optimisation SEO, afin de garantir la visibilité, la stabilité et la pérennité de votre projet digital.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meaning of name visual bento -->
+                <div class="md:col-span-5 bg-gradient-to-br from-brand-accent to-brand-dark border border-white/10 rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-white/[0.02] text-9xl font-black italic select-none">ë</div>
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">Origine du Nom</span>
+                        <h4 class="text-2xl font-extrabold text-white italic">L'Art de se Démarquer</h4>
+                        <p class="text-sm text-slate-300 font-light leading-relaxed">
+                            Comme son nom l’indique, nous l’avons tiré du mot <strong class="text-brand-primary">"Italique"</strong> qui vous aide à vous démarquer et à vous distinguer au sein de votre évolution technologique.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-white/10">
+                        <p class="text-xs text-slate-400 font-light">Notre engagement, c'est de vous fournir une solution innovante, personnalisée et adaptée à vos besoins et attentes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-2" class="slide-content w-full max-w-6xl mx-auto space-y-6 hidden">
+            <div class="text-center md:text-left space-y-2">
+                <h2 class="text-xs font-bold text-brand-primary uppercase tracking-widest">Nos Valeurs & Méthodes</h2>
+                <h3 class="text-3xl font-extrabold text-white">Coopération Agile, Qualité & Transparence</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Transparency -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                        <i data-lucide="eye" class="text-brand-primary w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Transparence Totale</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed font-light">
+                        Nous coopérons en toute transparence tout au long de la réalisation de votre projet. Nous organisons des réunions de suivis hebdomadaires ou bimensuelles en fonction de votre besoin opérationnel avec notre équipe dédiée.
+                    </p>
+                </div>
+                <!-- Card 2: QA Testing -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                        <i data-lucide="shield-alert" class="text-brand-primary w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">QA & Tests Seniors</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed font-light">
+                        Chaque sprint réalisé fait l’objet de tests complets et d'un contrôle rigoureux menés par notre QA testeur senior, afin de vous garantir un projet final fiable, maintenable et durable sur le terrain.
+                    </p>
+                </div>
+                <!-- Card 3: Agile/Scrum -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                        <i data-lucide="loop" class="text-brand-primary w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Méthode Agile / Scrum</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed font-light">
+                        Notre méthode, développée en interne et basée sur les concepts Agile et Scrum, propose une intégration complète du client à chaque étape du développement. Elle offre une grande flexibilité et une réponse optimisée aux imprévus.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-3" class="slide-content w-full max-w-6xl mx-auto space-y-6 hidden">
+            <div class="text-center md:text-left space-y-2">
+                <h2 class="text-xs font-bold text-brand-primary uppercase tracking-widest">Expression de Besoin</h2>
+                <h3 class="text-3xl font-extrabold text-white">Compréhension des Enjeux & Vision Métier</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Part 1: CRM Metallurgie -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center space-x-3 border-b border-white/10 pb-3">
+                        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                            <i data-lucide="anvil" class="text-brand-primary w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">1. CRM de Gestion de Production (Métallurgie)</h4>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2.5 font-light">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-primary font-bold mt-0.5">•</span>
+                            <span><strong>Entrée structurée</strong> de la commande client.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-primary font-bold mt-0.5">•</span>
+                            <span><strong>Nomenclature par produit (BOM)</strong> & composants de fabrication.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-primary font-bold mt-0.5">•</span>
+                            <span><strong>Suivi en temps réel</strong> de l'état des stocks d'atelier pour la réalisation.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-primary font-bold mt-0.5">•</span>
+                            <span><strong>Workflow d'état inter-secteurs :</strong> dès qu'une tâche est validée, le produit passe au secteur de production suivant et s'affiche sur leur interface.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Part 2: Logiciel Intervention Dechets -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center space-x-3 border-b border-white/10 pb-3">
+                        <div class="h-10 w-10 rounded-lg bg-brand-alert/10 flex items-center justify-center">
+                            <i data-lucide="trash-2" class="text-brand-alert w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">2. Logiciel d'Interventions (Collectivités)</h4>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2.5 font-light">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-primary font-bold mt-0.5">•</span>
+                            <span><strong>Saisie des interventions,</strong> affectation rapide et repérage GPS des équipes.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-primary font-bold mt-0.5">•</span>
+                            <span><strong>Branding dynamique :</strong> portail personnalisé avec le logo et les couleurs de chaque collectivité locale.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-primary font-bold mt-0.5">•</span>
+                            <span><strong>Gestion de flotte :</strong> suivi des véhicules et de leur stock embarqué selon l'utilisation sur le terrain.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-brand-alert font-bold mt-0.5">•</span>
+                            <span><strong class="text-brand-alert">ALERTE CRITIQUE SIRÈNE :</strong> Notification push d'urgence forcée avec sonnerie type sirène de pompiers pour départs immédiats.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-4" class="slide-content w-full max-w-6xl mx-auto space-y-6 hidden">
+            <div class="text-center md:text-left space-y-2">
+                <h2 class="text-xs font-bold text-brand-primary uppercase tracking-widest">Choix d'Ingénierie</h2>
+                <h3 class="text-3xl font-extrabold text-white">La Stack Technique Préconisée par ëtalik</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Stack item 1 -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                            <i data-lucide="tablet-smartphone" class="text-brand-primary w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Mobile Terrain</h4>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-brand-primary/10 text-brand-primary font-mono text-xs font-semibold inline-block">Flutter (Dart)</span>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        Pour des performances graphiques natives, une gestion hors-ligne transparente (photos, rapports) et un accès direct aux notifications bas niveau d'iOS/Android pour forcer la sirène sonore.
+                    </p>
+                </div>
+                <!-- Stack item 2 -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                            <i data-lucide="code" class="text-brand-primary w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Front Web / CRM</h4>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-brand-primary/10 text-brand-primary font-mono text-xs font-semibold inline-block">React.js + Tailwind</span>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        Une architecture par composants réutilisables, idéale pour charger dynamiquement les chartes graphiques de chaque collectivité (Multi-tenant).
+                    </p>
+                </div>
+                <!-- Stack item 3 -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                            <i data-lucide="cpu" class="text-brand-primary w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">API & Backend</h4>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-brand-primary/10 text-brand-primary font-mono text-xs font-semibold inline-block">NestJS (TypeScript)</span>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        Un framework Node.js d'entreprise hautement structuré garantissant la robustesse des calculs, la sécurité des transactions et la scalabilité du backend.
+                    </p>
+                </div>
+                <!-- Stack item 4 -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                            <i data-lucide="database" class="text-brand-primary w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Base de Données</h4>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-brand-primary/10 text-brand-primary font-mono text-xs font-semibold inline-block">Postgres + PostGIS</span>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        Idéal pour modéliser les nomenclatures complexes en relationnel, et cartographier les interventions de terrain grâce à l'extension PostGIS.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-5" class="slide-content w-full max-w-6xl mx-auto space-y-6 hidden">
+            <div class="text-center md:text-left space-y-2">
+                <h2 class="text-xs font-bold text-brand-primary uppercase tracking-widest">Ressources Projet</h2>
+                <h3 class="text-3xl font-extrabold text-white">Équipe Pluridisciplinaire Dédiée</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Left Details list -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-3">
+                        <span class="text-xs text-brand-primary font-bold uppercase tracking-wider block">Pôle Opérationnel</span>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-2.5">
+                                <span class="bg-brand-primary/20 p-1.5 rounded text-brand-primary font-bold text-[10px]">CP</span>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white">Chef de Projet dédié</h5>
+                                    <p class="text-xs text-slate-400">Garant des délais, de la méthode Agile/Scrum et de la communication.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-2.5">
+                                <span class="bg-brand-primary/20 p-1.5 rounded text-brand-primary font-bold text-[10px]">BA</span>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white">Business Analyst (BA)</h5>
+                                    <p class="text-xs text-slate-400">Modélisation des règles métier de production et gestion des stocks d'ateliers.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-2.5">
+                                <span class="bg-brand-primary/20 p-1.5 rounded text-brand-primary font-bold text-[10px]">QA</span>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white">QA Testeur Senior</h5>
+                                    <p class="text-xs text-slate-400">Contrôle qualité permanent de chaque sprint technique avant livraison.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-accent/30 border border-white/10 rounded-2xl p-6 space-y-3">
+                        <span class="text-xs text-brand-primary font-bold uppercase tracking-wider block">Pôle Ingénierie & Développement</span>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-2.5">
+                                <span class="bg-brand-primary/20 p-1.5 rounded text-brand-primary font-bold text-[10px]">DEV</span>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white">Développeur Mobile Flutter</h5>
+                                    <p class="text-xs text-slate-400">Dédié uniquement à l'application mobile techniciens (Offline, GPS, photos).</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-2.5">
+                                <span class="bg-brand-primary/20 p-1.5 rounded text-brand-primary font-bold text-[10px]">DEV</span>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white">Développeur Fullstack (CRM & API)</h5>
+                                    <p class="text-xs text-slate-400">Dédié au CRM d'atelier (React), portail des collectivités et API NestJS.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right visual: 3 cards showing managers individually cropped -->
+                <div class="md:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Judicaëlle -->
+                    <div class="bg-brand-accent/40 rounded-2xl border border-white/10 p-4 text-center space-y-3">
+                        <div class="w-full h-44 rounded-xl overflow-hidden relative group">
+                            <img src="image_3144c0.png" alt="Judicaëlle RAJAONARY" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/192x176/0B2545/00D2C4?text=Judica%C3%ABlle';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Judicaëlle RAJAONARY</h4>
+                            <p class="text-[10px] text-slate-400">Directrice Fondatrice eTalik</p>
+                            <a href="https://www.linkedin.com" target="_blank" class="inline-flex mt-2 text-brand-primary hover:text-white transition-colors">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Frederic -->
+                    <div class="bg-brand-accent/40 rounded-2xl border border-white/10 p-4 text-center space-y-3">
+                        <div class="w-full h-44 rounded-xl overflow-hidden relative group">
+                            <img src="image_313d27.png" alt="Frederic Caparros" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/192x176/0B2545/00D2C4?text=Frederic';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Frederic Caparros</h4>
+                            <p class="text-[10px] text-slate-400">Chef de Projet Dédié</p>
+                            <a href="https://www.linkedin.com" target="_blank" class="inline-flex mt-2 text-brand-primary hover:text-white transition-colors">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- David -->
+                    <div class="bg-brand-accent/40 rounded-2xl border border-white/10 p-4 text-center space-y-3">
+                        <div class="w-full h-44 rounded-xl overflow-hidden relative group">
+                            <img src="image_314046.png" alt="David Descottes" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/192x176/0B2545/00D2C4?text=David';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">David Descottes</h4>
+                            <p class="text-[10px] text-slate-400">Président du Groupe</p>
+                            <a href="https://www.linkedin.com" target="_blank" class="inline-flex mt-2 text-brand-primary hover:text-white transition-colors">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-6" class="slide-content w-full max-w-6xl mx-auto space-y-4 hidden">
+            <div class="text-center md:text-left space-y-1">
+                <h2 class="text-xs font-bold text-brand-primary uppercase tracking-widest">Plan de Charge Offshore</h2>
+                <h3 class="text-2xl font-extrabold text-white">Grille de Chiffrage par Lot Fonctionnel (120 J-H)</h3>
+            </div>
+
+            <div class="overflow-x-auto bg-brand-dark/50 border border-white/10 rounded-2xl">
+                <table class="w-full text-left border-collapse text-xs md:text-sm">
+                    <thead>
+                        <tr class="bg-brand-accent/50 text-brand-primary border-b border-white/10 uppercase tracking-wide text-[10px]">
+                            <th class="p-4">Désignation du Lot Fonctionnel</th>
+                            <th class="p-4 text-center">Charge</th>
+                            <th class="p-4 text-right">Budget Forfaitaire (TJM Offshore 150 €)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 font-light">
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 0 : Cadrage, Architecture & Design UX/UI</strong> Ateliers, maquettes interactives du CRM d'atelier et de l'app mobile techniciens.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">14 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">2 100,00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 1 : CRM Métallurgie Core (Entrées, Nomenclatures, Stocks)</strong> Formulaires de commandes, nomenclatures par produit et état des stocks d'atelier.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">22 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">3 300,00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 2 : CRM Métallurgie Moteur de Workflow Inter-Secteurs</strong> Automatisation d'avancement des tâches. Le produit validé passe directement au secteur suivant.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">16 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">2 400,00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 3 : Portail Collectivités Déchets (Saisie & Cartographie)</strong> Saisie d'interventions, affectation rapide, carte interactive et image de marque par ville.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">20 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">3 000,00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 4 : Application Mobile Techniciens (Missions, Photos, États)</strong> Compte-rendu offline, photos avant/après obligatoires, état conteneur couleur, commentaires.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">22 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">3 300,00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 5 : Module Logistique Mobile (Stocks des Véhicules)</strong> Gestion du stock embarqué et déduction automatique selon utilisation terrain.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">12 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">1 800,00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 6 : Module d'Urgences Critiques (Notification Sirène)</strong> Forçage du canal audio natif (permissions Critical Alerts) et sonnerie d'urgence sirène.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">8 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">1 200,00 €</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4"><strong class="text-white block font-semibold">Lot 7 : CI/CD, Recette & Déploiements multi-plateformes</strong> Compilation iOS/Android, audits, recette cloud, et publication sur les stores applicatifs.</td>
+                            <td class="p-4 text-center text-brand-primary font-semibold">6 j</td>
+                            <td class="p-4 text-right font-bold text-white lot-price">900,00 €</td>
+                        </tr>
+                        <tr class="bg-brand-accent/30 font-bold">
+                            <td class="p-4 text-white uppercase text-xs">TOTAL FORFAITAIRE offshore UNIQUE (Hors Taxes)</td>
+                            <td class="p-4 text-center text-brand-primary">120 j</td>
+                            <td class="p-4 text-right text-brand-primary text-lg" id="detailed-total-price">18 000,00 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="slide-7" class="slide-content w-full max-w-6xl mx-auto space-y-6 hidden">
+            <div class="text-center md:text-left space-y-2">
+                <h2 class="text-xs font-bold text-brand-primary uppercase tracking-widest">Modalités Financières</h2>
+                <h3 class="text-3xl font-extrabold text-white">Facturation Forfaitaire Échelonnée</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                <!-- Step 1 -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-8 space-y-4">
+                    <span class="text-4xl font-black text-brand-primary block">50%</span>
+                    <h4 class="text-lg font-bold text-white">À la Signature</h4>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        Versement initial lors de la signature du bon de commande pour lancer la phase de cadrage, maquettage et architecture (Lot 0).
+                    </p>
+                    <div class="bg-brand-dark/40 px-4 py-2 rounded-lg text-center font-bold text-white">
+                        9 000,00 € HT
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-8 space-y-4">
+                    <span class="text-4xl font-black text-brand-primary block">25%</span>
+                    <h4 class="text-lg font-bold text-white">À la Livraison Instance Recette</h4>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        Versement intermédiaire suite à la mise à disposition de l'instance de recette (UAT) pour vos premiers retours utilisateurs.
+                    </p>
+                    <div class="bg-brand-dark/40 px-4 py-2 rounded-lg text-center font-bold text-white">
+                        4 500,00 € HT
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="bento-card bg-brand-accent/30 border border-white/10 rounded-2xl p-8 space-y-4">
+                    <span class="text-4xl font-black text-brand-primary block">25%</span>
+                    <h4 class="text-lg font-bold text-white">Au PV de Réception</h4>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        Solde de la proposition lors de la signature du procès-verbal (PV) final de réception et transfert officiel du code source.
+                    </p>
+                    <div class="bg-brand-dark/40 px-4 py-2 rounded-lg text-center font-bold text-white">
+                        4 500,00 € HT
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guarantee Note -->
+            <div class="p-4 bg-brand-primary/5 border border-brand-primary/20 rounded-xl text-center text-xs text-slate-300">
+                Engagement forfaitaire ferme. Zéro coût de dépassement d'ingénierie sous réserve du périmètre fonctionnel convenu.
+            </div>
+        </div>
+
+        <div id="slide-8" class="slide-content w-full max-w-6xl mx-auto space-y-12 hidden">
+            <!-- Central visual block based exactly on image_312dbf.png with original positions -->
+            <div class="text-center space-y-3 relative z-10">
+                <h2 class="text-5xl md:text-6xl font-black tracking-tight text-brand-primary uppercase">Merci !</h2>
+                <p class="text-2xl font-bold text-white tracking-wide">Rencontrons-nous !</p>
+                <div class="w-16 h-0.5 bg-brand-primary mx-auto opacity-50 mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10 max-w-4xl mx-auto items-end pt-4">
+                <!-- Judicaëlle -->
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="w-48 h-56 bg-brand-accent/40 rounded-2xl border border-white/10 overflow-hidden relative group">
+                        <img src="image_3144c0.png" alt="Judicaëlle RAJAONARY" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/192x224/0B2545/00D2C4?text=Judica%C3%ABlle';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-white text-lg">Judicaëlle RAJAONARY</h4>
+                        <p class="text-xs text-slate-400 font-light">Directrice Fondatrice eTalik</p>
+                        <a href="https://www.linkedin.com" target="_blank" class="inline-flex mt-2 text-brand-primary hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Frederic -->
+                <div class="flex flex-col items-center space-y-4 md:order-1">
+                    <div class="w-48 h-56 bg-brand-accent/40 rounded-2xl border border-white/10 overflow-hidden relative group">
+                        <img src="image_313d27.png" alt="Frederic Caparros" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/192x224/0B2545/00D2C4?text=Frederic';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-white text-lg">Frederic Caparros</h4>
+                        <p class="text-xs text-slate-400 font-light">Chef de Projet Dédié</p>
+                        <a href="https://www.linkedin.com" target="_blank" class="inline-flex mt-2 text-brand-primary hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- David -->
+                <div class="flex flex-col items-center space-y-4 md:order-2">
+                    <div class="w-48 h-56 bg-brand-accent/40 rounded-2xl border border-white/10 overflow-hidden relative group">
+                        <img src="image_314046.png" alt="David Descottes" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/192x224/0B2545/00D2C4?text=David';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-white text-lg">David Descottes</h4>
+                        <p class="text-xs text-slate-400 font-light">Président du Groupe</p>
+                        <a href="https://www.linkedin.com" target="_blank" class="inline-flex mt-2 text-brand-primary hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Contact Phone and logo display -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 max-w-4xl mx-auto relative z-10">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-brand-primary flex items-center justify-center font-black text-brand-dark text-base">Ë</div>
+                    <span class="font-extrabold text-white text-lg tracking-wide">ëtalik</span>
+                </div>
+                <div class="text-center md:text-right">
+                    <span class="text-[10px] text-slate-500 block uppercase font-bold tracking-widest">Direction Commerciale Directe</span>
+                    <span class="text-2xl md:text-3xl font-black text-white tracking-wider">06 38 16 18 58</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER NAVIGATION CONTROLS (Static) -->
+    <footer class="no-print w-full px-6 py-4 flex flex-col md:flex-row justify-between items-center bg-brand-dark border-t border-white/10 space-y-4 md:space-y-0 z-50">
+        <div class="flex items-center space-x-2">
+            <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider" id="slide-indicator">Slide 1 / 9</span>
+            <span class="text-xs text-slate-500">•</span>
+            <span class="text-xs text-brand-primary font-medium">Bento Design System - Offre Forfaitaire Offshore</span>
+        </div>
+        
+        <!-- Interactive slide pagination dots -->
+        <div class="flex space-x-2" id="slide-dots">
+            <!-- Dynamic dots injected by JS -->
+        </div>
+
+        <div class="flex space-x-4">
+            <button onclick="prevSlide()" class="px-4 py-2 rounded-lg bg-brand-accent/50 text-white hover:bg-brand-accent transition-all duration-300 disabled:opacity-30 disabled:pointer-events-none" id="btn-prev" disabled>
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button onclick="nextSlide()" class="px-4 py-2 rounded-lg bg-brand-primary text-brand-dark font-bold hover:bg-opacity-90 transition-all duration-300" id="btn-next">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE APP CONTROLLERS -->
+    <script>
+        // State variables
+        let currentSlide = 0;
+        const totalSlides = 9;
+        let selectedSourcing = 'offshore'; // Fixed to Offshore as requested
+
+        // Sourcing prices dictionary (Fixed to Offshore 150€/j)
+        const pricing = {
+            offshore: {
+                total: '18 000,00 € HT',
+                tag: 'Modèle Offshore',
+                lots: {
+                    0: 2100,
+                    1: 3300,
+                    2: 2400,
+                    3: 3000,
+                    4: 3300,
+                    5: 1800,
+                    6: 1200,
+                    7: 900
+                }
+            }
+        };
+
+        // Initialize presentation
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            generateSlideDots();
+            updateSlideView();
+
+            // Support keyboard navigation (left / right arrows)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+        });
+
+        // Slide navigations
+        function updateSlideView() {
+            // Hide all slides
+            for (let i = 0; i < totalSlides; i++) {
+                const el = document.getElementById(`slide-${i}`);
+                if (el) el.classList.add('hidden');
+            }
+            // Show current
+            document.getElementById(`slide-${currentSlide}`).classList.remove('hidden');
+
+            // Update footer info
+            document.getElementById('slide-indicator').innerText = `Slide ${currentSlide + 1} / ${totalSlides}`;
+            
+            // Toggle active dot
+            const dots = document.querySelectorAll('.pagination-dot');
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active-dot');
+                } else {
+                    dot.classList.remove('active-dot');
+                }
+            });
+
+            // Disable/enable arrows
+            document.getElementById('btn-prev').disabled = currentSlide === 0;
+            document.getElementById('btn-next').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlideView();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideView();
+            }
+        }
+
+        function jumpToSlide(index) {
+            currentSlide = index;
+            updateSlideView();
+        }
+
+        function generateSlideDots() {
+            const container = document.getElementById('slide-dots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = "pagination-dot h-2 w-2 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-300";
+                dot.onclick = () => jumpToSlide(i);
+                container.appendChild(dot);
+            }
+        }
+
+        // Fixed to Offshore-only pricing
+        function setSourcing(model) {
+            // Suppressed interactive toggle as requested to stick strictly to offshore.
+            // Kept signature compatible in case of background routines.
+        }
+    </script>
+</body>
+</html>
